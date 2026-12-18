@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CI/CD Notification System — DevOps Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">CI</div>
+        <div>
+          <h1>CI/CD Notification System</h1>
+          <p class="subtitle">Automated Jenkins Pipeline with Email &amp; Slack Notifications</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Dashboard navigation">
+        <a href="#overview">Overview</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#notifications">Notifications</a>
+        <a href="#health">Health</a>
+      </nav>
+
+      <div class="status-pill" id="app-status-pill">
+        <span class="dot dot-loading" id="app-status-dot"></span>
+        <span id="app-status-text">Checking...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div class="demo-banner" id="demo-banner" hidden>
+      <strong>Demo Data Mode:</strong> Live Jenkins integration is not active in this local session.
+      Build statistics, pipeline stages, and notification history below are clearly labeled sample data.
+    </div>
+
+    <!-- B. Statistics -->
+    <section id="overview" class="section">
+      <div class="section-header">
+        <h2>Pipeline Statistics</h2>
+        <button class="btn-refresh" id="refresh-btn" type="button">Refresh Data</button>
+      </div>
+      <div class="stats-grid">
+        <article class="card stat-card">
+          <span class="stat-label">Total Builds</span>
+          <strong class="stat-value" id="stat-total">--</strong>
+          <span class="stat-meta" id="stat-source">Sample Data</span>
+        </article>
+        <article class="card stat-card">
+          <span class="stat-label">Successful Builds</span>
+          <strong class="stat-value text-success" id="stat-success">--</strong>
+          <span class="stat-meta">Passed all stages</span>
+        </article>
+        <article class="card stat-card">
+          <span class="stat-label">Failed Builds</span>
+          <strong class="stat-value text-danger" id="stat-failed">--</strong>
+          <span class="stat-meta">Triggered alerts</span>
+        </article>
+        <article class="card stat-card">
+          <span class="stat-label">Latest Build Status</span>
+          <strong class="stat-value" id="stat-latest">--</strong>
+          <span class="stat-meta" id="stat-latest-num">Build #--</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- C. Pipeline Visualization -->
+    <section id="pipeline" class="section">
+      <div class="section-header">
+        <h2>CI/CD Pipeline Stages</h2>
+        <span class="badge badge-demo" id="pipeline-badge">Sample Pipeline</span>
+      </div>
+      <div class="card">
+        <div class="pipeline-flow" id="pipeline-flow">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- D & E: Notification + Deployment Information -->
+    <section id="notifications" class="section two-col">
+      <div class="card">
+        <div class="card-header">
+          <h2>Notification Channels</h2>
+          <span class="badge badge-demo" id="notif-badge">Demo Ready</span>
+        </div>
+        <div class="channel-list" id="channel-list">
+          <div class="channel-item">
+            <div>
+              <strong>Email (Gmail SMTP)</strong>
+              <p class="muted">smtp.gmail.com:465 (SSL) via Jenkins Email Extension</p>
+            </div>
+            <span class="badge badge-info" id="email-status">--</span>
+          </div>
+          <div class="channel-item">
+            <div>
+              <strong>Slack Incoming Webhook</strong>
+              <p class="muted">Jenkins Secret Text Credential (slack-webhook-url)</p>
+            </div>
+            <span class="badge badge-info" id="slack-status">--</span>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">Recent Notification Events</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Channel</th>
+                <th>Event</th>
+                <th>Build</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="notification-table-body">
+              <tr><td colspan="4" class="muted">Loading notifications...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="col-stack">
+        <!-- E. Deployment Information -->
+        <article class="card">
+          <div class="card-header">
+            <h2>Deployment Information</h2>
+            <span class="badge badge-success" id="deploy-status-badge">--</span>
+          </div>
+          <dl class="info-list">
+            <div class="info-row">
+              <dt>Application Version</dt>
+              <dd id="deploy-version">--</dd>
+            </div>
+            <div class="info-row">
+              <dt>Deployment Status</dt>
+              <dd id="deploy-status">--</dd>
+            </div>
+            <div class="info-row">
+              <dt>Target Environment</dt>
+              <dd id="deploy-env">--</dd>
+            </div>
+            <div class="info-row">
+              <dt>Last Deployment Time</dt>
+              <dd id="deploy-time">--</dd>
+            </div>
+          </dl>
+        </article>
+
+        <!-- F. Health Monitoring -->
+        <article id="health" class="card">
+          <div class="card-header">
+            <h2>Health Monitoring</h2>
+            <span class="badge badge-success" id="health-badge">--</span>
+          </div>
+          <dl class="info-list">
+            <div class="info-row">
+              <dt>API Health Status</dt>
+              <dd id="api-health-status">--</dd>
+            </div>
+            <div class="info-row">
+              <dt>Server Status</dt>
+              <dd id="server-status">--</dd>
+            </div>
+            <div class="info-row">
+              <dt>Server Uptime</dt>
+              <dd id="server-uptime">--</dd>
+            </div>
+            <div class="info-row">
+              <dt>Last Checked</dt>
+              <dd id="health-checked">--</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- Recent Builds Table -->
+    <section class="section">
+      <div class="section-header">
+        <h2>Recent Pipeline Runs</h2>
+        <span class="muted" id="builds-note">Showing sample build history</span>
+      </div>
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Build</th>
+              <th>Branch / Commit</th>
+              <th>Message</th>
+              <th>Duration</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="builds-table-body">
+            <tr><td colspan="5" class="muted">Loading builds...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>CI/CD Notification System &bull; Node.js + Express + Jenkins Declarative Pipeline</span>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>
